@@ -11,6 +11,10 @@ public class GestorInventario {
             throw new IllegalArgumentException("El precio no puede ser negativo");
         }
 
+        if (Double.isNaN(porcentajeDescuento) || porcentajeDescuento < 0 || porcentajeDescuento > 100) {
+            throw new IllegalArgumentException("El descuento debe estar entre 0 y 100");
+        }
+
         double descuento = precioBase * (porcentajeDescuento / 100);
         double total = precioBase - descuento;
 
@@ -30,7 +34,7 @@ public class GestorInventario {
     }
 
     public String generarCodigoLote(String categoria, int numero) {
-        if (categoria == null || categoria.isBlank()) {
+        if (categoria == null || categoria.isBlank() || numero <= 0) {
             return null;
         }
 
